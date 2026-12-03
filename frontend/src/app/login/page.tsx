@@ -10,9 +10,6 @@ import {
   ClipboardCheck,
   Cog,
   CheckCircle2,
-  Shield,
-  UserCheck,
-  Hammer,
 } from 'lucide-react';
 import { useAuth } from '@/components/AuthProvider';
 
@@ -20,30 +17,6 @@ const loginSchema = z.object({
   correo: z.string().email('Ingresa un correo válido'),
   password: z.string().min(4, 'Ingresa tu contraseña'),
 });
-
-const DEMO_USERS = [
-  {
-    label: 'Administrador',
-    desc: 'Control total',
-    correo: 'admin@tallercontrol.mx',
-    pass: '123456',
-    icon: Shield,
-  },
-  {
-    label: 'Recepcionista',
-    desc: 'Ingresos y pagos',
-    correo: 'recepcion@tallercontrol.mx',
-    pass: '123456',
-    icon: UserCheck,
-  },
-  {
-    label: 'Mecánico',
-    desc: 'Diagnóstico',
-    correo: 'mecanico@tallercontrol.mx',
-    pass: '123456',
-    icon: Hammer,
-  },
-];
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -152,7 +125,7 @@ export default function LoginPage() {
           <div className="mb-6">
             <h2 className="text-2xl font-bold text-navy tracking-tight">Accede a tu cuenta</h2>
             <p className="text-sm text-muted mt-1">
-              Ingresa tus credenciales o prueba un perfil de demostración.
+              Ingresa tus credenciales para entrar al sistema del taller.
             </p>
           </div>
 
@@ -212,34 +185,6 @@ export default function LoginPage() {
               {submitting ? 'Ingresando...' : 'Entrar al sistema'}
             </button>
           </form>
-
-          <div className="mt-7 pt-6 border-t border-borderSoft">
-            <p className="text-[11px] font-semibold text-muted uppercase tracking-wider mb-3">
-              Acceso rápido de demostración
-            </p>
-            <div className="grid grid-cols-3 gap-2">
-              {DEMO_USERS.map((d) => {
-                const Icon = d.icon;
-                return (
-                  <button
-                    key={d.label}
-                    type="button"
-                    disabled={submitting}
-                    onClick={() => {
-                      setCorreo(d.correo);
-                      setPassword(d.pass);
-                      doLogin(d.correo, d.pass);
-                    }}
-                    className="group flex flex-col items-center text-center p-2.5 rounded-xl border border-borderSoft hover:border-navy hover:bg-navy-soft/50 transition-all"
-                  >
-                    <Icon className="h-4 w-4 text-navy mb-1 group-hover:scale-110 transition-transform" />
-                    <span className="text-xs font-semibold text-navy">{d.label}</span>
-                    <span className="text-[10px] text-muted">{d.desc}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </div>
     </div>
